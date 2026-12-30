@@ -32,12 +32,14 @@ app.get(
     });
   }
 );
-app.get("/", (_req, res) => {
-  res.json({
-    success: true,
-    message: "Welcome to LoopX Payroll API",
+if (process.env.NODE_ENV !== "production") {
+  app.get("/", (_req, res) => {
+    res.json({
+      success: true,
+      message: "Welcome to LoopX Payroll API",
+    });
   });
-});
+}
 
 app.get("/api/health", async (_req, res) => {
   try {
