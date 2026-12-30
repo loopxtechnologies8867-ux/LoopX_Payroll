@@ -3,7 +3,7 @@ services:
     name: loopx-payroll
     runtime: node
     plan: free
-    buildCommand: cd backend && NODE_ENV=development npm install --include=dev && npx prisma generate && npx prisma db push && ADMIN_PASSWORD=\"$ADMIN_PASSWORD\" npx tsx src/seed-admin.ts && npm run build && cd .. && NODE_ENV=development npm install --include=dev && npm run build
+    buildCommand: cd backend && NODE_ENV=development npm install --include=dev && npx prisma generate && npx prisma db push && ADMIN_PASSWORD=$ADMIN_PASSWORD npx tsx src/seed-admin.ts && npm run build && cd .. && NODE_ENV=development npm install --include=dev && npm run build
     startCommand: cd backend && NODE_ENV=production npm start
     healthCheckPath: /api/health
     envVars:
