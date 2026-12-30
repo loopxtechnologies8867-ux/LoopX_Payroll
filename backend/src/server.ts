@@ -21,14 +21,6 @@ app.use("/api/payroll", payrollRoutes);
 app.use("/api/super-admin", superAdminRoutes);
 app.use("/api/employees", employeeRoutes);
 
-if (process.env.NODE_ENV === "production") {
-  const frontendDist = path.resolve(__dirname, "../../dist");
-  app.use(express.static(frontendDist));
-  app.get("/{*splat}", (_req, res) => {
-    res.sendFile(path.join(frontendDist, "index.html"));
-  });
-}
-
 // Protected API - Login required
 app.get(
   "/api/protected",
@@ -63,6 +55,14 @@ app.get("/api/health", async (_req, res) => {
     });
   }
 });
+
+if (process.env.NODE_ENV === "production") {
+  const frontendDist = path.resolve(__dirname, "../../dist");
+  app.use(express.static(frontendDist));
+  app.get("/{*splat}", (_req, res) => {
+    res.sendFile(path.join(frontendDist, "index.html"));
+  });
+}
 
 const PORT = Number(process.env.PORT) || 5000;
 
