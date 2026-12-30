@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-navy: #0a2558;
+  --color-brand-orange: #f57c00;
+  --color-success: #137333;
+  --color-on-success: #ffffff;
+  --color-success-container: #e6f4ea;
+  --color-on-success-container: #0d652d;
+  --color-warning: #b06000;
+  --color-on-warning: #ffffff;
+  --color-warning-container: #fef7e0;
+  --color-on-warning-container: #7d4300;
+  --color-light-primary: #001136;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #0a2558;
+  --color-light-on-primary-container: #dae2ff;
+  --color-light-secondary: #9b4500;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #ffdbca;
+  --color-light-on-secondary-container: #5e2700;
+  --color-light-tertiary: #270a00;
+  --color-light-on-tertiary: #ffffff;
+  --color-light-tertiary-container: #481900;
+  --color-light-on-tertiary-container: #ffdbcc;
+  --color-light-error: #ba1a1a;
+  --color-light-on-error: #ffffff;
+  --color-light-error-container: #ffdad6;
+  --color-light-on-error-container: #93000a;
+  --color-light-background: #faf8fe;
+  --color-light-on-background: #1b1b1f;
+  --color-light-surface: #faf8fe;
+  --color-light-surface-dim: #dbd9de;
+  --color-light-surface-bright: #faf8fe;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f5f3f8;
+  --color-light-surface-container: #efedf2;
+  --color-light-surface-container-high: #e9e7ec;
+  --color-light-surface-container-highest: #e3e2e7;
+  --color-light-on-surface: #1b1b1f;
+  --color-light-surface-variant: #e1e2ed;
+  --color-light-on-surface-variant: #44464f;
+  --color-light-outline: #757780;
+  --color-light-outline-variant: #c5c6d1;
+  --color-light-inverse-surface: #303034;
+  --color-light-inverse-on-surface: #f2f0f5;
+  --color-light-inverse-primary: #b1c5ff;
+
+  --font-display: "Mulish", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Mulish", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Mulish", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Radio Canada Big", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Radio Canada Big", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 4px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-page-margin: 24px;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-light-surface);
+    color: var(--color-light-on-surface);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+.text-display-md {
+  font-size: 36px;
+  line-height: 42px;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+}
+
+.text-display-md-mobile {
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+}
+
+.text-headline-lg {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+}
+
+.text-headline-md {
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: -0.15px;
+  font-weight: 700;
+}
+
+.text-title-md {
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+.text-body-md {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.text-body-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.1px;
+  font-weight: 400;
+}
+
+.text-label-lg {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+}
+
+.text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+
+.text-mono-md {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}

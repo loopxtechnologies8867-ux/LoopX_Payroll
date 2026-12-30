@@ -1,0 +1,164 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         UserRole
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  employee     Employee?
+}
+
+model Employee {
+  id           String         @id @default(uuid())
+  employeeCode String         @unique
+  firstName    String
+  lastName     String?
+  phone        String?
+  email        String         @unique
+  designation  String?
+  joiningDate  DateTime
+  status       EmployeeStatus @default(ACTIVE)
+  salaryModel  SalaryModel?
+  grossSalary  Decimal?       @db.Decimal(12, 2)
+  dailyRate    Decimal?       @db.Decimal(12, 2)
+  hourlyRate   Decimal?       @db.Decimal(12, 2)
+  userId       String?        @unique
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  allocations  Allocation[]
+  attendance   Attendance[]
+  payrollItems PayrollItem[]
+  user         User?          @relation(fields: [userId], references: [id])
+}
+
+model PayrollRun {
+  id          String        @id @default(uuid())
+  runId       String        @unique
+  period      String
+  workingDays Int
+  status      PayrollStatus @default(DRAFT)
+  totalGross  Decimal       @default(0) @db.Decimal(12, 2)
+  finalizedAt DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  items       PayrollItem[]
+}
+
+model PayrollItem {
+  id             String      @id @default(uuid())
+  payrollRunId   String
+  employeeId     String
+  salaryModel    SalaryModel
+  attendanceDays Int
+  grossPay       Decimal     @db.Decimal(12, 2)
+  createdAt      DateTime    @default(now())
+  payrollRun     PayrollRun  @relation(fields: [payrollRunId], references: [id], onDelete: Cascade)
+  employee       Employee    @relation(fields: [employeeId], references: [id])
+
+  @@unique([payrollRunId, employeeId])
+}
+
+model Client {
+  id          String       @id @default(uuid())
+  clientCode  String       @unique
+  name        String
+  email       String?
+  phone       String?
+  address     String?
+  isActive    Boolean      @default(true)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  allocations Allocation[]
+}
+
+model Allocation {
+  id          String           @id @default(uuid())
+  employeeId  String
+  clientId    String
+  startDate   DateTime
+  endDate     DateTime?
+  status      AllocationStatus @default(ACTIVE)
+  billingRate Decimal?         @db.Decimal(12, 2)
+  rateUnit    String?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  client      Client           @relation(fields: [clientId], references: [id])
+  employee    Employee         @relation(fields: [employeeId], references: [id])
+
+  @@index([employeeId])
+  @@index([clientId])
+}
+
+model Attendance {
+  id             String           @id @default(uuid())
+  employeeId     String
+  attendanceDate DateTime         @db.Date
+  status         AttendanceStatus
+  checkIn        DateTime?
+  checkOut       DateTime?
+  remarks        String?
+  verifiedBy     String?
+  verifiedAt     DateTime?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  employee       Employee         @relation(fields: [employeeId], references: [id])
+
+  @@unique([employeeId, attendanceDate])
+  @@index([attendanceDate])
+}
+
+enum UserRole {
+  SUPER_ADMIN
+  ADMIN
+  HR
+  FINANCE
+  T11_CLIENT
+  EMPLOYEE
+}
+
+enum EmployeeStatus {
+  ACTIVE
+  INACTIVE
+  ON_NOTICE
+  TERMINATED
+}
+
+enum SalaryModel {
+  MONTHLY
+  DAILY
+  HOURLY
+  PROJECT
+}
+
+enum PayrollStatus {
+  DRAFT
+  FINALIZED
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  HALF_DAY
+  PAID_LEAVE
+  UNPAID_LEAVE
+  HOLIDAY
+  WEEKLY_OFF
+}
+
+enum AllocationStatus {
+  ACTIVE
+  COMPLETED
+  ON_HOLD
+}

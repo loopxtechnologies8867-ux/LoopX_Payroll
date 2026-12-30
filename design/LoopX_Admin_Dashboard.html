@@ -1,0 +1,637 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoopX Admin Dashboard — LoopX Payroll</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d8467ef7822830de===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#0A2558',
+        'brand-orange': '#F57C00',
+        'success': '#137333',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EA',
+        'on-success-container': '#0D652D',
+        'warning': '#B06000',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF7E0',
+        'on-warning-container': '#7D4300',
+        'light-primary': '#001136',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0A2558',
+        'light-on-primary-container': '#DAE2FF',
+        'light-secondary': '#9B4500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCA',
+        'light-on-secondary-container': '#5E2700',
+        'light-tertiary': '#270A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#481900',
+        'light-on-tertiary-container': '#FFDBCC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FE',
+        'light-on-background': '#1B1B1F',
+        'light-surface': '#FAF8FE',
+        'light-surface-dim': '#DBD9DE',
+        'light-surface-bright': '#FAF8FE',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F8',
+        'light-surface-container': '#EFEDF2',
+        'light-surface-container-high': '#E9E7EC',
+        'light-surface-container-highest': '#E3E2E7',
+        'light-on-surface': '#1B1B1F',
+        'light-surface-variant': '#E1E2ED',
+        'light-on-surface-variant': '#44464F',
+        'light-outline': '#757780',
+        'light-outline-variant': '#C5C6D1',
+        'light-inverse-surface': '#303034',
+        'light-inverse-on-surface': '#F2F0F5',
+        'light-inverse-primary': '#B1C5FF',
+        'dark-primary': '#B1C5FF',
+        'dark-on-primary': '#162E61',
+        'dark-primary-container': '#0A2558',
+        'dark-on-primary-container': '#DAE2FF',
+        'dark-secondary': '#FFB68E',
+        'dark-on-secondary': '#532200',
+        'dark-secondary-container': '#EA6B03',
+        'dark-on-secondary-container': '#2D2928',
+        'dark-tertiary': '#FFB693',
+        'dark-on-tertiary': '#542205',
+        'dark-tertiary-container': '#481900',
+        'dark-on-tertiary-container': '#FFDBCC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121317',
+        'dark-on-background': '#E3E2E7',
+        'dark-surface': '#121317',
+        'dark-surface-dim': '#121317',
+        'dark-surface-bright': '#38393D',
+        'dark-surface-container-lowest': '#0D0E12',
+        'dark-surface-container-low': '#1B1B1F',
+        'dark-surface-container': '#1F1F23',
+        'dark-surface-container-high': '#292A2E',
+        'dark-surface-container-highest': '#343439',
+        'dark-on-surface': '#E3E2E7',
+        'dark-surface-variant': '#44464F',
+        'dark-on-surface-variant': '#C5C6D1',
+        'dark-outline': '#8F909A',
+        'dark-outline-variant': '#44464F',
+        'dark-inverse-surface': '#E3E2E7',
+        'dark-inverse-on-surface': '#303034',
+        'dark-inverse-primary': '#475D92',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Persistent Left Navigation Rail -->
+    <aside class="w-full lg:w-64 shrink-0 bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col justify-between">
+      <div>
+        <!-- Brand Header -->
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <a href="#overview" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwNAixaDZHVedFN1W4qDi1EG2HZFSmR7OMvSOEOgZmTxsk34Mf-phanyGVUKFf4Aj55dPLBL_pwRYGcUGHn6_RCV5k5xaiK4ES8P3xb-kwaSsA0hqZSgox6KMn2vzZ7Ml5osy_vn-jDepi_sDSBezeM9O4nTWUhZyo6HaxiV9rDsXNdMOWnw-Ioc6sDu5uZzkm_vKZIHqWuuPyvJiSNW7SFLB5YLq4eEWJ6JLTG4QIH_UDPNhYmwxxNE8" alt="LoopX Payroll" class="h-10 w-auto object-contain" data-stitch-original-src="8290b36d51401b14===../../uploads/loopx-payroll-orbital-logo-5d62ec.png">
+          </a>
+          <button type="button" id="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav id="sidebar-nav" aria-label="Primary Navigation" class="hidden lg:flex flex-col gap-1 p-gutter-md">
+          <a href="#overview" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-light-primary text-light-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Overview</span>
+          </a>
+          <a href="#employees" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Employees</span>
+          </a>
+          <a href="#clients" class="flex items-center justify-between gap-2 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apartment</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Clients</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">1</span>
+            </span>
+          </a>
+          <a href="#allocations" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment_ind</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Allocations</span>
+          </a>
+          <a href="#attendance" class="flex items-center justify-between gap-2 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_available</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Attendance</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-warning-container text-on-warning-container">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">4</span>
+            </span>
+          </a>
+          <a href="#payroll" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Payroll</span>
+          </a>
+          <a href="#billing" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Billing</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Reports</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Organization & Role Footer -->
+      <div class="hidden lg:block p-gutter-md border-t border-light-outline-variant">
+        <div class="p-3 rounded bg-light-surface-container-low flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">AM</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Arjun Menon</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Super Admin · Bengaluru</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">LoopX Management Dashboard</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            March 2027 Cycle · 22 Scheduled Working Days · T11 Learning Hub Cutoff: 28 Mar 2027
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-brand-orange" aria-hidden="true"></span>
+          </button>
+
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Generate T11 Invoice</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Run March Payroll</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard Content -->
+      <main class="flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+        <!-- 4 KPI Summary Cards -->
+        <section aria-label="Key Metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+          <!-- KPI 1: Employees -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Active Workforce</span>
+              <span class="w-9 h-9 rounded bg-light-surface-container-low text-light-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+              </span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-light-on-surface tabular-nums">48</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">32 allocated to T11 · 16 internal</p>
+            </div>
+          </article>
+
+          <!-- KPI 2: Clients -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Active Clients</span>
+              <span class="w-9 h-9 rounded bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">domain</span>
+              </span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-light-on-surface tabular-nums">1</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">T11 Learning Hub · C2H Monthly</p>
+            </div>
+          </article>
+
+          <!-- KPI 3: Payroll -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Estimated March Payroll</span>
+              <span class="w-9 h-9 rounded bg-light-surface-container-low text-light-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+              </span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">₹9,42,800.00</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">44 of 48 attendance records cleared</p>
+            </div>
+          </article>
+
+          <!-- KPI 4: Outstanding Invoices -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">T11 Outstanding</span>
+              <span class="w-9 h-9 rounded bg-warning-container text-on-warning-container inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">request_quote</span>
+              </span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">₹4,65,300.00</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">INV-2027-028 · Partial payment received</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Main Split: Dual-Engine Payroll & Billing Table + Approval Workflow -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Left 8 Columns: T11 Allocated Staff — Separate Payroll vs Client Billing -->
+          <div class="xl:col-span-8 flex flex-col gap-gutter-md">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+              <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+                <div>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+                    T11 Learning Hub · Payroll &amp; Client Billing
+                  </h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                    Employee salary and T11 billing rates are calculated independently from verified attendance.
+                  </p>
+                </div>
+
+                <!-- Interactive Filter Tabs -->
+                <div role="tablist" aria-label="Attendance verification filter" class="inline-flex items-center gap-1 p-1 rounded bg-light-surface-container-low">
+                  <button type="button" role="tab" aria-selected="true" data-filter="all" class="filter-tab px-3 py-1.5 rounded bg-light-surface-container-lowest text-light-primary font-label text-label-sm transition-colors duration-state-change">
+                    All (4)
+                  </button>
+                  <button type="button" role="tab" aria-selected="false" data-filter="approved" class="filter-tab px-3 py-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+                    Approved (2)
+                  </button>
+                  <button type="button" role="tab" aria-selected="false" data-filter="pending" class="filter-tab px-3 py-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+                    Pending T11 (1)
+                  </button>
+                  <button type="button" role="tab" aria-selected="false" data-filter="revision" class="filter-tab px-3 py-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+                    Revision (1)
+                  </button>
+                </div>
+              </div>
+
+              <!-- COMPONENT: table-standard -->
+              <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <tr>
+                      <th scope="col" class="px-3 py-3">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Employee</span>
+                      </th>
+                      <th scope="col" class="px-3 py-3">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Salary Model</span>
+                      </th>
+                      <th scope="col" class="px-3 py-3 text-right">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Payable Gross</span>
+                      </th>
+                      <th scope="col" class="px-3 py-3 text-right">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">T11 Billable</span>
+                      </th>
+                      <th scope="col" class="px-3 py-3 min-w-40">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">T11 Status</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody id="allocation-table-body" class="divide-y divide-light-outline-variant">
+                    <tr data-status="approved" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                      <td class="px-3 py-3.5">
+                        <div class="flex flex-col">
+                          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Rajkumar Nair</span>
+                          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">LX-EMP-001</span>
+                        </div>
+                      </td>
+                      <td class="px-3 py-3.5">
+                        <div class="flex flex-col">
+                          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Monthly · ₹20,000</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">20 / 22 payable days</span>
+                        </div>
+                      </td>
+                      <td class="px-3 py-3.5 text-right">
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹18,181.82</span>
+                      </td>
+                      <td class="px-3 py-3.5 text-right">
+                        <div class="flex flex-col items-end">
+                          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹26,400.00</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">22 days × ₹1,200</span>
+                        </div>
+                      </td>
+                      <td class="px-3 py-3.5">
+                        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">Client Approved</span>
+                        </span>
+                      </td>
+                    </tr>
+
+                    <tr data-status="approved" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                      <td class="px-3 py-3.5">
+                        <div class="flex flex-col">
+                          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Priya Sharma</span>
+                          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">LX-EMP-004</span>
+                        </div>
+                      </td>
+                      <td class="px-3 py-3.5">
+                        <div class="flex flex-col">
+                          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Daily · ₹800/day</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">22 payable days</span>
+                        </div>
+                      </td>
+                      <td class="px-3 py-3.5 text-right">
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹17,600.00</span>
+                      </td>
+                      <td class="px-3 py-3.5 text-right">
+                        <div class="flex flex-col items-end">
+                          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹25,300.00</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">22 days × ₹1,150</span>
+                        </div>
+                      </td>
+                      <td class="px-3 py-3.5">
+                        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">Client Approved</span>
+                        </span>
+                      </td>
+                    </tr>
+
+                    <tr data-status="pending" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                      <td class="px-3 py-3.5">
+                        <div class="flex flex-col">
+                          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Karthik Reddy</span>
+                          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">LX-EMP-009</span>
+                        </div>
+                      </td>
+                      <td class="px-3 py-3.5">
+                        <div class="flex flex-col">
+                          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Hourly · ₹150/hr</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">160 payable hours</span>
+                        </div>
+                      </td>
+                      <td class="px-3 py-3.5 text-right">
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹24,000.00</span>
+                      </td>
+                      <td class="px-3 py-3.5 text-right">
+                        <div class="flex flex-col items-end">
+                          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹38,400.00</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">160 hrs × ₹240</span>
+                        </div>
+                      </td>
+                      <td class="px-3 py-3.5">
+                        <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container">
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">Pending T11</span>
+                        </span>
+                      </td>
+                    </tr>
+
+                    <tr data-status="revision" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                      <td class="px-3 py-3.5">
+                        <div class="flex flex-col">
+                          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Ananya Rao</span>
+                          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">LX-EMP-012</span>
+                        </div>
+                      </td>
+                      <td class="px-3 py-3.5">
+                        <div class="flex flex-col">
+                          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Project · Milestone 2</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Curriculum QA Delivery</span>
+                        </div>
+                      </td>
+                      <td class="px-3 py-3.5 text-right">
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹15,000.00</span>
+                      </td>
+                      <td class="px-3 py-3.5 text-right">
+                        <div class="flex flex-col items-end">
+                          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹22,500.00</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Fixed milestone</span>
+                        </div>
+                      </td>
+                      <td class="px-3 py-3.5">
+                        <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container">
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">Revision Required</span>
+                        </span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 4 Columns: Approval Pipeline & Client Contribution -->
+          <div class="xl:col-span-4 flex flex-col gap-gutter-md">
+            <!-- Approval Pipeline Card -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <header>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Approval Workflow</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">LoopX HR → T11 Client → LoopX Finance</p>
+              </header>
+
+              <ol class="flex flex-col gap-gutter-sm">
+                <li class="p-3 rounded bg-light-surface-container-low flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">check_circle</span>
+                    <div>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">1. Employee Daily Entry</p>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">48 / 48 submitted</p>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="p-3 rounded bg-light-surface-container-low flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">check_circle</span>
+                    <div>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">2. LoopX HR Review</p>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">48 / 48 HR approved</p>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="p-3 rounded bg-warning-container flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-[20px] text-on-warning-container" aria-hidden="true">pending</span>
+                    <div>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-warning-container">3. T11 Verification</p>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-warning-container tabular-nums">28 / 32 verified · 4 pending</p>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="p-3 rounded border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">lock</span>
+                    <div>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">4. Finance Lock &amp; Release</p>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Awaiting period lock</p>
+                    </div>
+                  </div>
+                </li>
+              </ol>
+
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-end">
+                <button type="button" class="px-gutter-md py-2 rounded bg-light-surface-container-low text-light-primary hover:bg-light-surface-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Send T11 Reminder</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Client Contribution Summary -->
+            <article data-component-id="card-summary" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <header>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">T11 Client Contribution</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">March 2027 projected margin</p>
+              </header>
+
+              <dl class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">T11 Monthly Billing</dt>
+                  <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹7,84,200.00</dd>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Direct Employment Cost</dt>
+                  <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">−₹5,12,400.00</dd>
+                </div>
+                <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Client Contribution</dt>
+                  <dd data-design-text-token="title-md" class="font-title text-title-md text-success tabular-nums">₹2,71,800.00</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-nav-toggle');
+      var nav = document.getElementById('sidebar-nav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          var isHidden = nav.classList.contains('hidden');
+          nav.classList.toggle('hidden', !isHidden);
+          nav.classList.toggle('flex', isHidden);
+          toggle.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      var tabs = document.querySelectorAll('.filter-tab');
+      var rows = document.querySelectorAll('#allocation-table-body tr');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var filter = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('bg-light-surface-container-lowest', active);
+            t.classList.toggle('text-light-primary', active);
+            t.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          rows.forEach(function (row) {
+            var status = row.getAttribute('data-status');
+            var show = filter === 'all' || status === filter;
+            row.hidden = !show;
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

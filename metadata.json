@@ -1,0 +1,6 @@
+{
+  "name": "LoopX Payroll",
+  "description": "Unified workforce payroll, HR & T11 client attendance verification, finance processing, and employee self-service portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
